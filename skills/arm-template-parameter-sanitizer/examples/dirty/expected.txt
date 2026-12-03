@@ -1,0 +1,22 @@
+[BLOCKER] azuredeploy.json: parameter 'sqlAdminPassword': type is string (use secureString or secureObject)
+[BLOCKER] azuredeploy.json: parameter 'sqlAdminPassword': defaultValue non-empty default or value on a secret-named parameter
+[WARN] azuredeploy.json: parameter 'unusedRegion': never referenced via parameters()
+[BLOCKER] azuredeploy.json: variable 'storageConn': storage account key in a connection string
+[WARN] azuredeploy.json: output 'sqlAdminPassword': name looks like a secret; outputs are visible in deployment history
+[WARN] azuredeploy.json: resources[0] (Microsoft.Storage/storageAccounts [parameters('storageAccountName')]): allowBlobPublicAccess is true
+[BLOCKER] azuredeploy.json: resources[0] (Microsoft.Storage/storageAccounts [parameters('storageAccountName')]): supportsHttpsTrafficOnly is false
+[WARN] azuredeploy.json: resources[0] (Microsoft.Storage/storageAccounts [parameters('storageAccountName')]): minimumTlsVersion is TLS1_0 (use TLS1_2 or later)
+[WARN] azuredeploy.json: resources[0] (Microsoft.Storage/storageAccounts [parameters('storageAccountName')]): publicNetworkAccess is Enabled
+[WARN] azuredeploy.json: resources[0] (Microsoft.Storage/storageAccounts [parameters('storageAccountName')]): networkAcls.defaultAction is Allow
+[WARN] azuredeploy.json: resources[0] (Microsoft.Storage/storageAccounts [parameters('storageAccountName')]): allowSharedKeyAccess is true
+[BLOCKER] azuredeploy.json: resources[1] (Microsoft.Network/networkSecurityGroups nsg-app): NSG rule 'allow-ssh-internet' allows inbound from * to port 22
+[BLOCKER] main.bicep: line 1 parameter 'sqlAdminPassword': secret-named param is missing @secure()
+[BLOCKER] main.bicep: line 1 parameter 'sqlAdminPassword': default non-empty default or value on a secret-named parameter
+[BLOCKER] main.bicep: line 7 variable 'storageConn': storage account key in a connection string
+[WARN] main.bicep: line 15: allowBlobPublicAccess is true
+[BLOCKER] main.bicep: line 16: supportsHttpsTrafficOnly is false
+[WARN] main.bicep: line 17: minimumTlsVersion is below TLS1_2
+[WARN] main.bicep: line 18: publicNetworkAccess is Enabled
+[WARN] main.bicep: line 1 parameter 'sqlAdminPassword': never referenced after declaration
+[WARN] main.bicep: line 5 parameter 'unusedRegion': never referenced after declaration
+Summary: 9 blocker(s), 12 warning(s), 2 file(s)

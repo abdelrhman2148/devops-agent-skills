@@ -1,0 +1,72 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "sqlAdminPassword": {
+      "type": "string",
+      "defaultValue": "SuperSecret123!"
+    },
+    "storageAccountName": {
+      "type": "string",
+      "defaultValue": "stappprod001"
+    },
+    "unusedRegion": {
+      "type": "string",
+      "defaultValue": "westeurope"
+    }
+  },
+  "variables": {
+    "storageConn": "DefaultEndpointsProtocol=https;AccountName=stappprod001;AccountKey=FAKESECRET_g1h2i3j4k5l6m7n8o9p0;"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-01-01",
+      "name": "[parameters('storageAccountName')]",
+      "location": "westeurope",
+      "sku": {
+        "name": "Standard_LRS"
+      },
+      "kind": "StorageV2",
+      "properties": {
+        "allowBlobPublicAccess": true,
+        "supportsHttpsTrafficOnly": false,
+        "minimumTlsVersion": "TLS1_0",
+        "publicNetworkAccess": "Enabled",
+        "allowSharedKeyAccess": true,
+        "networkAcls": {
+          "defaultAction": "Allow"
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Network/networkSecurityGroups",
+      "apiVersion": "2023-09-01",
+      "name": "nsg-app",
+      "location": "westeurope",
+      "properties": {
+        "securityRules": [
+          {
+            "name": "allow-ssh-internet",
+            "properties": {
+              "protocol": "Tcp",
+              "sourcePortRange": "*",
+              "destinationPortRange": "22",
+              "sourceAddressPrefix": "*",
+              "destinationAddressPrefix": "*",
+              "access": "Allow",
+              "priority": 100,
+              "direction": "Inbound"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "outputs": {
+    "sqlAdminPassword": {
+      "type": "string",
+      "value": "[parameters('sqlAdminPassword')]"
+    }
+  }
+}
