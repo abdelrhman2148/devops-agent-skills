@@ -1,0 +1,3 @@
+[BLOCKER] dirty.parameters.json: parameter 'sqlAdminPassword' value: non-empty default or value on a secret-named parameter
+[BLOCKER] dirty.bicepparam: line 3 param 'sqlAdminPassword': non-empty default or value on a secret-named parameter
+Summary: 2 blocker(s), 0 warning(s), 2 file(s)
